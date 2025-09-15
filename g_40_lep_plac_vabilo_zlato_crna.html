@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>G40 ! — Vabilo | LepPlac</title>
+  <meta name="description" content="Prisrčno vabljeni na G40 ! v LepPlac. Vse podrobnosti, lokacija, program in RSVP." />
+  <style>
+    :root{
+      --bg:#0a0a0a;      /* ozadje */
+      --card:#141414;    /* kartice */
+      --accent:#d4af37;  /* zlata */
+      --accent-2:#ffd166;
+      --text:#f5f5f5;
+      --muted:#bdbdbd;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;background:linear-gradient(160deg,#000 0%,#111 100%);color:var(--text)}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{position:relative;min-height:75vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+    .stars{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.08),transparent 40%),radial-gradient(ellipse at 80% 30%,rgba(255,255,255,.06),transparent 40%),radial-gradient(ellipse at 60% 80%,rgba(255,255,255,.05),transparent 40%)}
+    .wrap{width:min(1100px,92%);margin-inline:auto}
+    .hero{position:relative;padding:5rem 1rem}
+    .badge{display:inline-flex;gap:.5rem;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(6px);padding:.5rem 1rem;border-radius:999px;font-size:.9rem;color:var(--muted)}
+    .title{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:1rem 0 .5rem}
+    .subtitle{font-size:clamp(1rem,2.5vw,1.35rem);color:var(--muted);max-width:60ch;margin:0 auto 1.25rem}
+    .cta{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:1.25rem}
+    .btn{--b:var(--accent);display:inline-flex;align-items:center;gap:.5rem;background:var(--b);color:#0b0b0b;padding:.9rem 1.1rem;border-radius:14px;border:0;font-weight:700;cursor:pointer;transition:transform .12s ease,filter .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.18)}
+    .grid{display:grid;gap:1rem}
+    @media(min-width:900px){.grid{grid-template-columns:1.2fr .8fr;align-items:stretch}}
+    section{padding:3rem 0}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:1.25rem}
+    .section-title{font-size:1.6rem;margin:.25rem 0 1rem}
+    .info{display:grid;grid-template-columns:1fr;gap:.75rem}
+    .row{display:flex;gap:.75rem;align-items:flex-start;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);padding:.75rem;border-radius:14px}
+    .row strong{display:block}
+    .muted{color:var(--muted)}
+    .countdown{display:flex;gap:.5rem;justify-content:center;margin-top:1rem;flex-wrap:wrap}
+    .timebox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:.75rem 1rem;min-width:78px}
+    .timebox span{display:block;text-align:center}
+    .timebox .num{font-size:1.6rem;font-weight:800}
+    .timebox .lbl{font-size:.8rem;color:var(--muted)}
+    .pill{display:inline-block;background:rgba(212,175,55,.15);color:var(--accent);padding:.3rem .6rem;border-radius:999px;font-size:.8rem;border:1px solid rgba(212,175,55,.45)}
+    .map{width:100%;height:340px;border:0;border-radius:16px;filter:saturate(1.1)}
+    .program{display:grid;gap:.75rem}
+    .program .step{display:grid;grid-template-columns:90px 1fr;gap:1rem;align-items:start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:.9rem}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.4rem}
+    .gallery.minimal img{border:none;border-radius:8px;filter:grayscale(20%);transition:transform .25s ease,filter .25s}
+    .gallery.minimal img:hover{transform:scale(1.02);filter:none}
+    .gallery img{width:100%;aspect-ratio:1/1;object-fit:cover}
+    footer{padding:2rem 0 4rem;color:var(--muted);text-align:center}
+    .note{font-size:.95rem;line-height:1.4}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="wrap hero">
+      <div class="badge">🎉 Rojstni dan — <span id="dateLabel">30. januar 2026</span></div>
+      <h1 class="title">Vabljeni na zabavo <span style="color:var(--accent)">G40&nbsp;!</span> v LepPlac</h1>
+      <p class="subtitle">Pridružite se nam v <a href="https://www.lepplac.si/" target="_blank" rel="noopener">LepPlac</a> – minimalizem, dobra družba in zlato‑črna atmosfera. Spodaj najdete vse informacije, pot in prijavo (RSVP).</p>
+      <div class="cta">
+        <button class="btn" id="rsvpBtn">Potrdite udeležbo (RSVP)</button>
+        <button class="btn ghost" id="calendarBtn">Dodaj v koledar</button>
+        <a class="btn ghost" id="gmapBtn" href="#" target="_blank" rel="noopener">Google Maps</a>
+        <a class="btn ghost" id="amapBtn" href="#" target="_blank" rel="noopener">Apple Maps</a>
+      </div>
+      <div class="countdown" id="countdown" aria-live="polite" title="Odštevalnik do zabave"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid" id="details">
+      <div class="card">
+        <h2 class="section-title">Podrobnosti dogodka</h2>
+        <div class="info">
+          <div class="row">
+            <div>📍</div>
+            <div>
+              <strong>Lokacija</strong>
+              <div><a href="https://www.lepplac.si/" target="_blank" rel="noopener">LepPlac</a>, Ljubljana</div>
+              <div class="muted">Parkirišče je na voljo za goste.</div>
+            </div>
+          </div>
+          <div class="row">
+            <div>🗓️</div>
+            <div>
+              <strong>Datum in čas</strong>
+              <div><span id="dateFull">Petek, 30. 1. 2026</span> ob <span id="timeStart">19:00</span> — približno do <span id="timeEnd">23:00</span></div>
+              <div class="muted">Prosimo, pridite nekaj minut prej.</div>
+            </div>
+          </div>
+          <div class="row">
+            <div>🎁</div>
+            <div>
+              <strong>Darila</strong>
+              <div class="note">Vaša prisotnost je največje darilo. Če želite, lahko prispevate simbolično za skupno sladico. 😊</div>
+            </div>
+          </div>
+          <div class="row">
+            <div>👗</div>
+            <div>
+              <strong>Dress code</strong>
+              <div>Minimalistično zlato‑črno <span class="pill">#gold&black</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="section-title">Kako do nas</h2>
+        <iframe class="map" id="mapFrame" loading="lazy" allowfullscreen
+          src="https://www.openstreetmap.org/export/embed.html?bbox=14.47%2C46.02%2C14.57%2C46.08&layer=mapnik&marker=46.051%2C14.506"
+          title="Zemljevid do LepPlac"></iframe>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem">
+          <a class="btn" id="gmapBtn2" href="#" target="_blank" rel="noopener">Odpri v Google Maps</a>
+          <a class="btn ghost" id="amapBtn2" href="#" target="_blank" rel="noopener">Odpri v Apple Maps</a>
+        </div>
+        <p class="muted" style="margin-top:.5rem">Za dodatne informacije: <a href="https://www.lepplac.si/" target="_blank" rel="noopener">lepplac.si</a></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2 class="section-title">Program</h2>
+        <div class="program">
+          <div class="step"><div><strong>19:00</strong></div><div>Pozdravni kozarček in druženje</div></div>
+          <div class="step"><div><strong>20:00</strong></div><div>Rez torte 🎂</div></div>
+          <div class="step"><div><strong>21:00</strong></div><div>Igre & presenečenje</div></div>
+          <div class="step"><div><strong>21:30+</strong></div><div>Ples in glasbene želje</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rsvp" class="grid">
+      <div class="card">
+        <h2 class="section-title">Potrditev udeležbe</h2>
+        <p class="muted">Prosimo, potrdite udeležbo najkasneje do <strong>24. 1. 2026</strong>.</p>
+        <form id="rsvpForm" class="info" onsubmit="handleRSVP(event)">
+          <div class="row"><div>👤</div><div><label>Ime in priimek<br><input required name="name" placeholder="npr. Ana Novak" style="width:100%;padding:.6rem;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:var(--text)"></label></div></div>
+          <div class="row"><div>✉️</div><div><label>E‑pošta (za potrditev)<br><input type="email" name="email" placeholder="ana@example.com" style="width:100%;padding:.6rem;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:var(--text)"></label></div></div>
+          <div class="row"><div>✅</div><div>
+            <strong>Status</strong>
+            <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:.25rem">
+              <label><input type="radio" name="status" value="pridem" checked> Pridem</label>
+              <label><input type="radio" name="status" value="ne-pridem"> Ne pridem</label>
+              <label><input type="radio" name="status" value="mogoce"> Mogoče</label>
+            </div>
+          </div></div>
+          <div class="row"><div>➕</div><div><label>Št. oseb<br><input type="number" min="1" max="10" value="1" name="count" style="width:120px;padding:.6rem;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:var(--text)"></label></div></div>
+          <div class="row"><div>🌱</div><div><label>Posebnosti (npr. alergije, vegi)<br><textarea name="note" rows="3" placeholder="Vegi, brez oreščkov…" style="width:100%;padding:.6rem;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:var(--text)"></textarea></label></div></div>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <button class="btn" type="submit">Pošlji RSVP</button>
+            <a class="btn ghost" id="viberLink" href="#" target="_blank" rel="noopener">RSVP prek Viber</a>
+          </div>
+          <p class="muted" style="margin:.5rem 0 0">»Pošlji« odpre vaš e‑poštni odjemalec z vnaprej izpolnjenim sporočilom. Lahko uporabite tudi Viber gumb.</p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Galerija</h2>
+        <div class="gallery minimal" aria-label="Minimalistična galerija">
+          <!-- Zamenjaj URL-je s svojimi fotografijami -->
+          <img loading="lazy" src="https://picsum.photos/seed/g401/800" alt="/" />
+          <img loading="lazy" src="https://picsum.photos/seed/g402/800" alt="/" />
+          <img loading="lazy" src="https://picsum.photos/seed/g403/800" alt="/" />
+          <img loading="lazy" src="https://picsum.photos/seed/g404/800" alt="/" />
+        </div>
+        <p class="muted" style="margin-top:.5rem">Minimalistična mreža brez okvirov. Prilepi svoje fotografije ali skrij razdelek.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2 class="section-title">Seznam prijav (RSVP)</h2>
+        <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:1rem">
+          <div>
+            <h3>Pridem</h3>
+            <ul id="list-yes"></ul>
+          </div>
+          <div>
+            <h3>Ne pridem</h3>
+            <ul id="list-no"></ul>
+          </div>
+          <div>
+            <h3>Mogoče</h3>
+            <ul id="list-maybe"></ul>
+          </div>
+        </div>
+        <div style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn ghost" id="exportBtn">Izvozi CSV</button>
+          <button class="btn ghost" id="clearBtn">Počisti lokalni seznam</button>
+        </div>
+        <p class="muted" style="margin-top:.5rem">Seznam se shranjuje lokalno v vaš brskalnik (localStorage). Za deljenje lahko izvozite CSV.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2 class="section-title">Pogosta vprašanja</h2>
+        <details class="row"><summary><strong>Ali lahko pripeljemo otroke?</strong></summary><div>Seveda! Prostor je primeren, predvideli bomo kotiček za ustvarjanje.</div></details>
+        <details class="row"><summary><strong>Kaj, če dežuje?</strong></summary><div>Zabava bo v notranjih prostorih in pod nadstreškom — brez skrbi.</div></details>
+        <details class="row"><summary><strong>Parkiranje</strong></summary><div>Na voljo je brezplačno parkirišče ob lokaciji.</div></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Vprašanja: <a href="mailto:vas.email@example.com">vas.email@example.com</a> · Viber: <a href="viber://chat?number=38641922930">041 922 930</a>
+  </footer>
+
+  <script>
+    // ======= KONFIGURACIJA DOGODKA =======
+    const EVENT = {
+      title: "G40 !",
+      location: 'LepPlac, Ljubljana',
+      start: new Date('2026-01-30T19:00:00+01:00'),
+      end:   new Date('2026-01-30T23:00:00+01:00'),
+      rsvpEmail: 'G40@gmail.com', // spremeni v tvoj e-naslov
+      viber: '+38641922930'               // številka (brez začetne 0)
+    };
+    // =====================================
+
+    const pad = n => String(n).padStart(2,'0');
+    const toICSDate = d => {
+      const dt = new Date(d);
+      return dt.getUTCFullYear()+pad(dt.getUTCMonth()+1)+pad(dt.getUTCDate())+'T'+pad(dt.getUTCHours())+pad(dt.getUTCMinutes())+pad(dt.getUTCSeconds())+'Z';
+    };
+
+    // Odštevalnik
+    function renderCountdown(){
+      const el = document.getElementById('countdown');
+      const now = new Date();
+      const diff = EVENT.start - now;
+      const clamp0 = x => x>0?x:0;
+      const days = Math.floor(clamp0(diff)/86400000);
+      const hours = Math.floor(clamp0(diff%86400000)/3600000);
+      const mins = Math.floor(clamp0(diff%3600000)/60000);
+      const secs = Math.floor(clamp0(diff%60000)/1000);
+      el.innerHTML = ['Dni', 'Ur', 'Min', 'Sek'].map((lbl,i)=>{
+        const num = [days,hours,mins,secs][i];
+        return `<div class="timebox"><span class="num">${num}</span><span class="lbl">${lbl}</span></div>`;
+      }).join('');
+    }
+    renderCountdown();
+    setInterval(renderCountdown,1000);
+
+    // Google & Apple Maps gumbi
+    const addrQuery = encodeURIComponent('Rimska cesta 35, 3311 Šempeter v Savinjski dolini, Slovenia');
+    const gmaps = `https://www.google.com/maps/search/?api=1&query=${addrQuery}`;
+    const amaps = `https://maps.apple.com/?q=${addrQuery}`;
+    ['gmapBtn','gmapBtn2'].forEach(id=>{const a=document.getElementById(id); if(a) a.href = gmaps;});
+    ['amapBtn','amapBtn2'].forEach(id=>{const a=document.getElementById(id); if(a) a.href = amaps;});
+
+    // RSVP prikaz seznama
+    function renderRSVPList(){
+      const key = 'g40_rsvp_list';
+      const list = JSON.parse(localStorage.getItem(key)||'[]');
+      const yes = document.getElementById('list-yes');
+      const no = document.getElementById('list-no');
+      const maybe = document.getElementById('list-maybe');
+      if(!(yes&&no&&maybe)) return;
+      yes.innerHTML = '';
+      no.innerHTML = '';
+      maybe.innerHTML = '';
+      const mk = (e)=>`<li>${e.name} <span class="muted">(${e.count})</span>${e.note?` — <span class="muted">${e.note}</span>`:''}</li>`;
+      list.filter(e=>e.status==='pridem').forEach(e=>yes.insertAdjacentHTML('beforeend', mk(e)));
+      list.filter(e=>e.status==='ne-pridem').forEach(e=>no.insertAdjacentHTML('beforeend', mk(e)));
+      list.filter(e=>e.status==='mogoce').forEach(e=>maybe.insertAdjacentHTML('beforeend', mk(e)));
+    }
+    renderRSVPList();
+
+    // Izvoz CSV + počisti
+    const exportBtn = document.getElementById('exportBtn');
+    if(exportBtn){exportBtn.addEventListener('click',()=>{
+      const list = JSON.parse(localStorage.getItem('g40_rsvp_list')||'[]');
+      const rows = [['timestamp','name','email','count','note','status'], ...list.map(e=>[e.ts,e.name,e.email,e.count,e.note,e.status])];
+      const csv = rows.map(r=>r.map(x=>`"${String(x).replaceAll('"','""')}"`).join(',')).join('
+');
+      const blob = new Blob([csv],{type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='G40_RSVP.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+    });}
+    const clearBtn = document.getElementById('clearBtn');
+    if(clearBtn){clearBtn.addEventListener('click',()=>{ if(confirm('Počistim lokalni seznam RSVP?')){ localStorage.removeItem('g40_rsvp_list'); renderRSVPList(); } });}
+
+
+    // Prikaz datuma/ure
+    const dateLabel = document.getElementById('dateLabel');
+    const dateFull = document.getElementById('dateFull');
+    const timeStart = document.getElementById('timeStart');
+    const timeEnd = document.getElementById('timeEnd');
+    const fmtDate = d => d.toLocaleDateString('sl-SI',{ day:'2-digit', month:'long', year:'numeric' });
+    const fmtWeek = d => d.toLocaleDateString('sl-SI',{ weekday:'long' });
+    const fmtTime = d => d.toLocaleTimeString('sl-SI',{ hour:'2-digit', minute:'2-digit' });
+    dateLabel.textContent = fmtDate(EVENT.start);
+    if(dateFull){ dateFull.textContent = `${fmtWeek(EVENT.start)[0].toUpperCase()+fmtWeek(EVENT.start).slice(1)}, ${EVENT.start.toLocaleDateString('sl-SI')}`; }
+    if(timeStart){ timeStart.textContent = fmtTime(EVENT.start); }
+    if(timeEnd){ timeEnd.textContent = fmtTime(EVENT.end); }
+
+    // Gumb: dodaj v koledar (ICS)
+    const calendarBtn = document.getElementById('calendarBtn');
+    calendarBtn.addEventListener('click', ()=>{
+      const ics = [
+        'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//G40!//SL','BEGIN:VEVENT',
+        'UID:'+crypto.randomUUID(),
+        'DTSTAMP:'+toICSDate(new Date()),
+        'DTSTART:'+toICSDate(EVENT.start),
+        'DTEND:'+toICSDate(EVENT.end),
+        'SUMMARY:'+EVENT.title,
+        'LOCATION:'+EVENT.location.replace(/\n/g,' '),
+        'DESCRIPTION=Se vidimo v LepPlac! 🎉',
+        'END:VEVENT','END:VCALENDAR' 
+      ].join('\r\n');
+      const blob = new Blob([ics],{type:'text/calendar'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'G40-lepplac.ics'; a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),2000);
+    });
+
+    // RSVP: odpri mailto z vnaprej izpolnjenimi podatki + shrani lokalno
+    function handleRSVP(e){
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      const status = data.status || 'pridem';
+      const entry = {
+        ts: new Date().toISOString(),
+        name: data.name,
+        email: data.email||'',
+        count: Number(data.count||1),
+        note: data.note||'',
+        status
+      };
+      // shrani v localStorage
+      const key = 'g40_rsvp_list';
+      const list = JSON.parse(localStorage.getItem(key)||'[]');
+      list.push(entry);
+      localStorage.setItem(key, JSON.stringify(list));
+      renderRSVPList();
+
+      const subject = encodeURIComponent('RSVP: '+EVENT.title+' — '+status.toUpperCase());
+      const body = encodeURIComponent(`Pozdravljeni!
+
+Status: ${status}
+Ime: ${entry.name}
+E‑pošta: ${entry.email||'-'}
+Oseb: ${entry.count}
+Opombe: ${entry.note||'-'}
+
+Se vidimo!`);
+      window.location.href = `mailto:${EVENT.rsvpEmail}?subject=${subject}&body=${body}`;
+    }
+
+    // Viber hiter RSVP
+    const viber = document.getElementById('viberLink');
+    const vmsg = encodeURIComponent('RSVP — '+EVENT.title+"\nIme: [vaše ime]\nOseb: 1\nOpombe: [po želji]");
+    viber.href = `viber://chat?number=${EVENT.viber.replace(/\D/g,'')}&text=${vmsg}`;
+
+    // Gumb na vrhu skrola do obrazca
+    document.getElementById('rsvpBtn').addEventListener('click',()=>{
+      document.getElementById('rsvp').scrollIntoView({behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
